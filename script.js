@@ -3,7 +3,7 @@ const menuItems = [
     id: 1,
     name: "Honey Cinnamon Latte",
     category: "coffee",
-    price: 280,
+    price: 180,
     description: "Espresso, steamed milk, local honey and cinnamon.",
     image: "https://images.unsplash.com/photo-1534687941688-651ccaafbff8?auto=format&fit=crop&w=700&q=85"
   },
@@ -11,7 +11,7 @@ const menuItems = [
     id: 2,
     name: "Juniper Cold Brew",
     category: "coffee",
-    price: 220,
+    price: 120,
     description: "Slow-steeped coffee with vanilla cream and orange.",
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85"
   },
@@ -19,7 +19,7 @@ const menuItems = [
     id: 3,
     name: "Garden Matcha",
     category: "tea",
-    price: 320,
+    price: 150,
     description: "Ceremonial matcha, oat milk and wildflower honey.",
     image: "https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=700&q=85"
   },
@@ -27,7 +27,7 @@ const menuItems = [
     id: 4,
     name: "Sourdough Avocado",
     category: "breakfast",
-    price: 480,
+    price: 90,
     description: "Crushed avocado, herbs, chili oil and a poached egg.",
     image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=85"
   },
@@ -35,7 +35,7 @@ const menuItems = [
     id: 5,
     name: "Forest Berry Pancakes",
     category: "breakfast",
-    price: 520,
+    price: 100,
     description: "Fluffy pancakes, berry compote and maple mascarpone.",
     image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=85"
   },
@@ -43,7 +43,7 @@ const menuItems = [
     id: 6,
     name: "Cardamom Morning Bun",
     category: "bakes",
-    price: 210,
+    price: 110,
     description: "Buttery laminated pastry with cardamom sugar.",
     image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=85"
   },
@@ -51,7 +51,7 @@ const menuItems = [
     id: 7,
     name: "Espresso Tonic",
     category: "coffee",
-    price: 250,
+    price: 130,
     description: "Double espresso, tonic, rosemary and fresh citrus.",
     image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=700&q=85"
   },
@@ -59,7 +59,7 @@ const menuItems = [
     id: 8,
     name: "Elderflower Iced Tea",
     category: "tea",
-    price: 240,
+    price: 99,
     description: "White tea, elderflower, cucumber and mint.",
     image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85"
   },
@@ -67,7 +67,7 @@ const menuItems = [
     id: 9,
     name: "Almond Croissant",
     category: "bakes",
-    price: 230,
+    price: 125,
     description: "Twice-baked croissant with almond cream and flakes.",
     image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85"
   }
@@ -132,7 +132,7 @@ function renderMenu() {
           <span class="menu-price">${formatPrice(item.price)}</span>
         </div>
         <p>${item.description}</p>
-        <button class="add-button" type="button" data-id="${item.id}">Add to order</button>
+        <button class="add-button" type="button" data-id="${item.id}">Add to cart</button>
       </div>
     </article>
   `).join("");
@@ -151,7 +151,7 @@ function addToCart(id) {
   }
   saveCart();
   renderCart();
-  showToast(`${item.name} added to your order`);
+  showToast(`${item.name} added to your cart`);
 }
 
 function changeQuantity(id, change) {
@@ -229,6 +229,7 @@ function closeCart() {
 
 let toastTimer;
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -277,7 +278,10 @@ if (cartPageItemsEl) {
 
 const cartButton = document.querySelector(".cart-button");
 const cartClose = document.querySelector(".cart-close");
-if (cartButton) cartButton.addEventListener("click", openCart);
+if (cartButton && cartDrawer) cartButton.addEventListener("click", event => {
+  event.preventDefault();
+  openCart();
+});
 if (cartClose) cartClose.addEventListener("click", closeCart);
 if (cartOverlay) cartOverlay.addEventListener("click", closeCart);
 
@@ -320,7 +324,8 @@ if (contactForm) contactForm.addEventListener("submit", event => {
   event.currentTarget.reset();
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 document.addEventListener("keydown", event => {
   if (cartDrawer && event.key === "Escape" && cartDrawer.classList.contains("open")) closeCart();
